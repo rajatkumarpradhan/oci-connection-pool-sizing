@@ -1,0 +1,72 @@
+{
+  "databases": [
+    {
+      "name": "orders-db",
+      "max_sessions": 1200,
+      "reserved_sessions": 120,
+      "idle_timeout_seconds": 300
+    },
+    {
+      "name": "catalog-db",
+      "max_sessions": 800,
+      "reserved_sessions": 80,
+      "idle_timeout_seconds": 600
+    }
+  ],
+  "applications": [
+    {
+      "name": "checkout-api",
+      "database": "orders-db",
+      "instances": 12,
+      "max_pool": 50,
+      "min_pool": 5,
+      "idle_timeout_seconds": 600,
+      "checkout_timeout_seconds": 0
+    },
+    {
+      "name": "catalog-api",
+      "database": "orders-db",
+      "instances": 8,
+      "max_pool": 40,
+      "min_pool": 8,
+      "idle_timeout_seconds": 240,
+      "checkout_timeout_seconds": 10
+    },
+    {
+      "name": "search-api",
+      "database": "orders-db",
+      "instances": 6,
+      "max_pool": 30,
+      "min_pool": 6,
+      "idle_timeout_seconds": 180,
+      "checkout_timeout_seconds": 5
+    },
+    {
+      "name": "reporting-batch",
+      "database": "orders-db",
+      "instances": 4,
+      "max_pool": 25,
+      "min_pool": 0,
+      "idle_timeout_seconds": 120,
+      "checkout_timeout_seconds": 30
+    },
+    {
+      "name": "admin-portal",
+      "database": "orders-db",
+      "instances": 2,
+      "max_pool": 10,
+      "min_pool": 2,
+      "idle_timeout_seconds": 60,
+      "checkout_timeout_seconds": 5
+    },
+    {
+      "name": "legacy-crm",
+      "database": "crm-db",
+      "instances": 2,
+      "max_pool": 20,
+      "min_pool": 2,
+      "idle_timeout_seconds": 60,
+      "checkout_timeout_seconds": 5
+    }
+  ]
+}
